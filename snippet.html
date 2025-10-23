@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 0; padding: 12px; }
+  pre { position: relative; padding: 12px; border: 1px solid #ddd; border-radius: 8px; overflow: auto; }
+  button { margin-top: 8px; padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; background: #f7f7f7; cursor: pointer; }
+  button:focus { outline: 2px solid; outline-offset: 2px; }
+</style>
+<main>
+  <pre><code id="snippet">
+// your code goes here…
+  </code></pre>
+  <button id="copy" aria-label="Copy code to clipboard">Copy</button>
+</main>
+<script>
+  document.getElementById('copy').addEventListener('click', async () => {
+    const text = document.getElementById('snippet').innerText.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      const b = document.getElementById('copy');
+      const old = b.textContent; b.textContent = 'Copied!'; setTimeout(()=> b.textContent = old, 1500);
+    } catch (e) {
+      alert('Copy failed. Select the code and press Ctrl/Cmd+C.');
+    }
+  });
+</script>
